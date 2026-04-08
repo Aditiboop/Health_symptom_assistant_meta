@@ -1,0 +1,86 @@
+name: health-symptom-intake-openenv
+version: "1.0"
+description: RL health symptom intake environment exposing OpenEnv-compatible reset, step, and state endpoints with UCI dataset integration.
+endpoints:
+  reset:
+    path: /reset
+    method: GET
+    request_schema: ResetRequest
+    response_schema: ResetResponse
+  step:
+    path: /step
+    method: POST
+    request_schema: StepRequest
+    response_schema: StepResponse
+  state:
+    path: /state
+    method: GET
+    request_schema: StateRequest
+    response_schema: StateResponse
+schemas:
+  ResetRequest:
+    type: object
+    properties:
+      session_id:
+        type: string
+      age:
+        type: integer
+        minimum: 1
+        maximum: 120
+      gender:
+        type: string
+        enum: [male, female, other]
+    required: [age, gender]
+  StepRequest:
+    type: object
+    properties:
+      session_id:
+        type: string
+      action_index:
+        type: integer
+        minimum: 0
+      answer:
+        type: object
+    required: [session_id, action_index, answer]
+  StateRequest:
+    type: object
+    properties:
+      session_id:
+        type: string
+    required: [session_id]
+  ResetResponse:
+    type: object
+    properties:
+      session_id:
+        type: string
+      state:
+        type: object
+    required: [session_id, state]
+  StepResponse:
+    type: object
+    properties:
+      state:
+        type: object
+      reward:
+        type: number
+        minimum: 0.0
+        maximum: 1.0
+      done:
+        type: boolean
+      info:
+        type: object
+    required: [state, reward, done]
+  StateResponse:
+    type: object
+    properties:
+      state:
+        type: object
+    required: [state]
+metadata:
+  author: Meta Hackathon OpenEnv Integration
+  framework: FastAPI
+  rl_model: DQN
+  uci_dataset: heart-disease
+  constraints:
+    reward_range: [0.0, 1.0]
+    max_steps: 15

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MedIntake — AI Health Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Intake Form Screen ─────────────────────────────────────────────────── -->
+<div id="screen-intake" class="screen active">
+  <div class="intake-wrap">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span>MedIntake</span>
+    </div>
+
+    <h1 class="intake-heading">Let's understand<br/><em>how you're feeling</em></h1>
+    <p class="intake-sub">Answer a few questions and our AI will assess your symptoms like a clinical intake specialist.</p>
+
+    <div class="intake-form">
+      <div class="form-row">
+        <label>Age</label>
+        <input type="number" id="inp-age" placeholder="e.g. 34" min="1" max="120"/>
+      </div>
+      <div class="form-row">
+        <label>Biological Sex</label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="gender" value="male"/><span>Male</span></label>
+          <label class="radio-opt"><input type="radio" name="gender" value="female"/><span>Female</span></label>
+          <label class="radio-opt"><input type="radio" name="gender" value="other"/><span>Other</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Chief Complaint <span class="optional">(optional)</span></label>
+        <input type="text" id="inp-complaint" placeholder="e.g. I've had a fever for 2 days"/>
+      </div>
+      <button class="btn-primary" id="btn-start">Begin Assessment →</button>
+    </div>
+
+    <p class="disclaimer">⚕️ For informational purposes only. Not a substitute for professional medical advice.</p>
+  </div>
+</div>
+
+<!-- ── Chat Screen ────────────────────────────────────────────────────────── -->
+<div id="screen-chat" class="screen">
+  <div class="chat-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon sm">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span>MedIntake</span>
+      </div>
+
+      <!-- Progress -->
+      <div class="sidebar-section">
+        <div class="section-label">Progress</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-label" id="progress-label">0 / 15 questions</div>
+      </div>
+
+      <!-- Risk indicator -->
+      <div class="sidebar-section">
+        <div class="section-label">Risk Level</div>
+        <div class="risk-badge" id="risk-badge">
+          <div class="risk-dot" id="risk-dot"></div>
+          <span id="risk-text">Assessing…</span>
+        </div>
+      </div>
+
+      <!-- Symptoms detected -->
+      <div class="sidebar-section">
+        <div class="section-label">Symptoms Detected</div>
+        <div class="symptom-tags" id="symptom-tags">
+          <span class="no-symptoms">None yet</span>
+        </div>
+      </div>
+
+      <!-- Patient info -->
+      <div class="sidebar-footer" id="sidebar-patient"></div>
+    </aside>
+
+    <!-- Chat main -->
+    <main class="chat-main">
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <!-- Input area -->
+      <div class="chat-input-area" id="input-area">
+        <div class="quick-replies" id="quick-replies"></div>
+        <div class="input-row">
+          <textarea id="chat-input" placeholder="Type your answer…" rows="1"></textarea>
+          <button class="btn-send" id="btn-send" title="Send">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-mic" id="btn-mic" title="Voice input">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 10v2a7 7 0 0014 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ── Results Screen ─────────────────────────────────────────────────────── -->
+<div id="screen-results" class="screen">
+  <div class="results-wrap">
+    <div class="results-header">
+      <div class="brand-icon">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h2>Assessment Complete</h2>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card risk-card">
+        <div class="card-label">Overall Risk</div>
+        <div class="risk-gauge" id="result-gauge">
+          <svg viewBox="0 0 120 70" id="gauge-svg">
+            <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+            <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="var(--risk-color)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" id="gauge-arc"/>
+          </svg>
+          <div class="gauge-label">
+            <span id="gauge-risk-text">—</span>
+            <small id="gauge-score-text"></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card dx-card">
+        <div class="card-label">Possible Conditions</div>
+        <div class="dx-list" id="dx-list"></div>
+      </div>
+
+      <div class="result-card symptoms-card">
+        <div class="card-label">Symptoms Recorded</div>
+        <div class="symptom-list" id="result-symptoms"></div>
+      </div>
+    </div>
+
+    <div class="results-disclaimer">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+      <span id="results-disclaimer-text"></span>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-primary" onclick="restartSession()">Start New Assessment</button>
+      <button class="btn-secondary" onclick="window.print()">Print Report</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
